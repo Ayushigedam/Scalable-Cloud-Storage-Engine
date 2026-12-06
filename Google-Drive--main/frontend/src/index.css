@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-drive-blue: #1a73e8;
+  --color-drive-yellow: #fbbc04;
+  --color-drive-sidebar: #f8f9fa;
+  --color-drive-hover: #e8f0fe;
+  --color-drive-text: #5f6368;
+  --color-drive-border: #dadce0;
+  --color-drive-red-google: #d93025;
+  --color-drive-green-google: #1e8e3e;
+
+  --width-sidebar: 240px;
+}
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #202124;
+  background-color: #ffffff;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+}
+
+.google-shadow {
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, .302), 0 1px 3px 1px rgba(60, 64, 67, .149);
+}
+
+.sidebar-item-active {
+  background-color: #e8f0fe !important;
+  color: #1a73e8 !important;
+  border-radius: 0 25px 25px 0;
+}
+
+.sidebar-item-hover:hover {
+  background-color: #f1f3f4;
+  border-radius: 0 25px 25px 0;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #dadce0;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #bdc1c6;
+}
+
+@layer utilities {
+  .btn-primary {
+    background-color: var(--color-drive-blue);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+}
