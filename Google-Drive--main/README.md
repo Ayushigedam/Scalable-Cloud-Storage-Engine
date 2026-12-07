@@ -1,33 +1,33 @@
 # Google Drive Clone
 
-A full-stack, responsive web application that mimics the core functionalities of Google Drive. Built with the **MERN** stack (MongoDB, Express.js, React.js, Node.js) along with Cloudinary for file storage.
+A **MERN** stack (MongoDB, Express.js, React.js, Node.js) based cloud storage application inspired by Google Drive.
 
-## Features & How They Work
+## Technologies Used
+* React.js
+* Node.js
+* Express.js
+* MongoDB
+* Cloudinary
+* JWT
 
-### 1. User Authentication
-* **Registration & Login**: Secure user authentication using email and password.
-* **How it works**: Passwords are mathematically hashed using `bcryptjs` before being saved to MongoDB. On successful login, the server generates a JSON Web Token (JWT). The frontend stores this token and sends it as a Barer Token in the headers of subsequent API requests to access protected routes.
+### 1. User Authentication and Security
+* JSON Web TOKEN (JWT)
+* Cloudinary
 
-### 2. File & Folder Management
-* **Upload Files**: Users can upload files securely.
-* **Create Nested Folders**: Hierarchical directory structure support.
-* **Rename/Move**: Edit the names of your assets.
-* **How it works**: 
-  * The frontend uses `react-dropzone` for drag-and-drop file uploads. 
-  * The backend process uploads via `multer` and `multer-storage-cloudinary`. The file streams directly to **Cloudinary**, a cloud media storage service, bypassing local storage limitations. 
-  * Cloudinary returns a secure URL and `public_id`, which are then stored as a document in **MongoDB** under the user's account, tied to a specific folder reference.
+### 2. Main modules
+1. User Authentication
+2. File Management
+3. Folder Management
+4. File Sharing
+5. Storage Management
 
-### 3. Trash & Auto-Cleanup
-* **Soft Delete (Move to Trash)**: Files and folders aren't immediately deleted.
-* **Restore**: Bring back items from the trash bin to your active drive.
-* **Automated 24-Hour Deletion**: Automatically frees up space.
-* **How it works**: Deleting an item toggles an `isTrashed` boolean in the database and records the `trashedAt` timestamp. The Node.js backend runs a `setInterval` cron-like automated cleanup task every minute. It queries MongoDB for items trashed more than 24 hours ago, permanently destroying the corresponding media in Cloudinary and deleting the database document to recalculate the user's used storage.
+### 3. File Management
+* Multer
+* Cloudinary
 
-### 4. Secure File Sharing
-* **Public Links**: Generate secure URLs to share files.
-* **Password Protection**: Restrict access to a shared file using a password.
-* **One-time Downloads**: Allow a file to be downloaded only once.
-* **How it works**: A unique share link is generated. If a user sets a password, it's hashed and saved in the File document. When a guest accesses the link, the frontend prompts for the password, which the backend verifies. If "One-time download" is toggled, the backend flags the file as consumed or deletes the asset immediately after the first successful stream/download.
+### 4. Version Control
+* Git
+* GitHub
 
 ### 5. Modern UI & Animations
 * **Responsive Layout**: Designed for mobile, tablet, and desktop screens.
